@@ -1,0 +1,17 @@
+{
+  "name": "jeongin-tax-homepage",
+  "private": true,
+  "description": "2-content.js(또는 구글 시트)를 고치고 npm run build 로 공개용 페이지를 만들고 검사해요.",
+  "scripts": {
+    "build": "node build.js && node validate.js",
+    "local": "node build.js --local",
+    "validate": "node validate.js",
+    "validate:production": "node build.js --production && node validate.js --production"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.5"
+  }
+}

@@ -1,0 +1,39 @@
+/* =========================================================
+   ① 디자인 설정 파일
+   색과 글꼴만 여기서 바꿔요. 배치(레이아웃)는 core/layout.css 가 맡아요.
+
+   본문은 흰색·연회색으로 밝게, 헤더와 맨 아래(footer)만 로고 남색 #022338.
+   글꼴은 원티드 산스(Wanted Sans) 하나로 제목과 본문을 모두 써요.
+   ========================================================= */
+
+/* 글꼴: build.js 가 이 줄을 HTML 머리말로 옮겨서 더 빨리 받아지게 해요. */
+@import url("https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css");
+
+:root {
+  /* 헤더·맨 아래 (진한 남색) */
+  --navy: #022338;           /* 로고 남색: 헤더, 맨 아래, 기본 버튼 */
+  --navy-hover: #0a3a5a;     /* 버튼에 마우스를 올렸을 때 */
+
+  /* 본문 바탕 */
+  --bg: #ffffff;             /* 기본 바탕 */
+  --bg-alt: #f4f6f8;         /* 섹션을 번갈아 칠하는 연회색 */
+  --bg-soft: #eaf0f5;        /* 상담 안내 띠, 사진 없는 칼럼 그림 */
+
+  /* 글자 */
+  --ink: #0d1b28;            /* 제목 */
+  --text: #3b4754;           /* 본문 */
+  --muted: #6b7785;          /* 작은 설명, 날짜 */
+  --accent: #1d5c8a;         /* 영어 소제목(Services 등), 링크, 다가오는 일정 */
+
+  /* 선 */
+  --line: #e2e7ec;
+  --line-strong: #c7d0d9;
+
+  /* 글꼴 */
+  --font: "Wanted Sans Variable", "Wanted Sans", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-title: var(--font);
+
+  /* 모양 */
+  --radius: 6px;             /* 카드·사진 모서리 */
+  --wrap: 1200px;            /* 내용 최대 폭 */
+}
