@@ -30,7 +30,9 @@ const OUT = path.join(ROOT, "dist");
 const args = process.argv.slice(2);
 const env = process.env;
 
-const MODE = args.includes("--production") || env.SITE_MODE === "production" || env.VERCEL_ENV === "production" || (env.VERCEL === "1" && !env.VERCEL_ENV)
+// 시연 모드(SITE_MODE=demo): 예시 내용이 있어도 통과시키고, 대신 검색 차단이 제대로 걸렸는지 확인해요 (build.js 설명 참고)
+const DEMO = env.SITE_MODE === "demo";
+const MODE = DEMO ? "preview" : args.includes("--production") || env.SITE_MODE === "production" || env.VERCEL_ENV === "production" || (env.VERCEL === "1" && !env.VERCEL_ENV)
   ? "production" : env.VERCEL_ENV === "preview" ? "preview" : "development";
 const PROD = MODE === "production";
 const ALLOW_EXAMPLE = !PROD || env.ALLOW_EXAMPLE_DATA === "1" || args.includes("--allow-example");
@@ -139,6 +141,9 @@ function robotsAllows(txt, ua, urlPath) {
 // ---------- 검사 ----------
 if (!fs.existsSync(OUT)) { console.error("\n❌ dist 폴더가 없어요. 먼저 node build.js 를 실행해 주세요.\n"); process.exit(1); }
 const SITE = loadSite();
+if (DEMO && /example\.com/.test(String(SITE.siteUrl || "")) && (env.SITE_URL || env.VERCEL_PROJECT_PRODUCTION_URL)) {
+  SITE.siteUrl = env.SITE_URL || "https://" + env.VERCEL_PROJECT_PRODUCTION_URL;
+}
 const base = String(SITE.siteUrl || "").replace(/\/+$/, "");
 const host = (() => { try { return new URL(base).host; } catch (e) { return ""; } })();
 const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // 한국 날짜
@@ -176,7 +181,8 @@ for (const p of pages) {
   else if (!p.ogImage.startsWith(base + "/")) err(where + "og:image 가 siteUrl 로 시작하지 않아요: " + p.ogImage);
   else if (!fs.existsSync(path.join(OUT, p.ogImage.slice(base.length + 1).split("?")[0]))) err(where + "og:image 파일이 없어요: " + p.ogImage);
   const blocked = p.robots.filter((c) => /noindex|nosnippet|none/i.test(c));
-  if (blocked.length) err(where + "검색 차단 표시가 있어요: <meta name=robots content=\"" + blocked.join(", ") + "\">");
+  if (DEMO) { if (!blocked.length) err(where + "시연 모드인데 검색 차단(noindex)이 없어요."); }
+  else if (blocked.length) err(where + "검색 차단 표시가 있어요: <meta name=robots content=\"" + blocked.join(", ") + "\">");
   if (p.h1.length !== 1) err(where + "<h1> 제목이 " + p.h1.length + "개예요. 하나여야 해요.");
   if (p.text.length < 150) err(where + "자바스크립트 없이 읽을 수 있는 본문이 거의 없어요. (" + p.text.length + "자)");
   if (/\?(s|a)=/.test(p.anchors.join(" "))) err(where + "미리보기용 주소(?s=, ?a=)가 공개용 페이지에 들어 있어요.");
@@ -369,6 +375,11 @@ if (fs.existsSync(rssFile)) {
 // 5. robots.txt (검색엔진·AI 검색 수집기 허용)
 const robotsFile = path.join(OUT, "robots.txt");
 if (!fs.existsSync(robotsFile)) err("robots.txt 가 없어요.");
+else if (DEMO) {
+  const txt = fs.readFileSync(robotsFile, "utf8");
+  if (robotsAllows(txt, "Googlebot", "/")) err("robots.txt: 시연 모드인데 검색엔진 수집이 막혀 있지 않아요.");
+  else pass("robots.txt (시연 모드: 검색엔진 수집 차단)");
+}
 else {
   const before = errors.length;
   const txt = fs.readFileSync(robotsFile, "utf8");
@@ -563,7 +574,7 @@ try {
 } catch (e) { warn("방문 분석 검사를 하지 못했어요: " + e.message); }
 
 // ---------- 결과 ----------
-const modeName = { production: "공개 모드", preview: "미리보기 모드", development: "개발 모드" }[MODE];
+const modeName = DEMO ? "시연 모드 — 검색엔진 차단" : { production: "공개 모드", preview: "미리보기 모드", development: "개발 모드" }[MODE];
 console.log("\n🔎 공개 전 검사 (" + modeName + (PROD && ALLOW_EXAMPLE ? ", 예시 데이터 임시 허용" : "") + ") — 페이지 " + pages.length + "개, siteUrl " + base);
 console.log("\n✅ 통과");
 for (const [g, n] of Object.entries(passed)) console.log("   · " + g + (n > 1 ? " " + n + "건" : ""));

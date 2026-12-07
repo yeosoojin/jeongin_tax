@@ -32,7 +32,12 @@ const warnings = [];
 //  · 방문 분석(GA4)은 공개 사이트에서만 들어가요.
 //  · 세무사 검수 전(reviewed: false) 칼럼은 공개 사이트에 나가지 않아요.
 const env = process.env;
-const IS_PRODUCTION = !LOCAL && (process.argv.includes("--production") || env.SITE_MODE === "production" || env.VERCEL_ENV === "production" ||
+// 시연 모드 (Vercel 환경 변수 SITE_MODE=demo): 아직 예시 내용(○○, 사진 자리)이 남아 있어도 보여 주기용으로 올려요.
+//  · 공개 사이트 검사(예시 데이터 차단)를 건너뛰는 대신, 검색엔진에는 안 나오게 막아요 (모든 페이지 noindex + robots.txt 전체 차단)
+//  · siteUrl 이 아직 example.com 이면 Vercel 주소(…vercel.app)를 써서 카톡 공유 미리보기가 보이게 해요
+//  · 정식 공개할 때는 Vercel 에서 SITE_MODE 를 지우면 돼요
+const DEMO = !LOCAL && env.SITE_MODE === "demo";
+const IS_PRODUCTION = !LOCAL && !DEMO && (process.argv.includes("--production") || env.SITE_MODE === "production" || env.VERCEL_ENV === "production" ||
   (env.VERCEL === "1" && !env.VERCEL_ENV));
 
 // 1. 2-content.js 읽기
@@ -66,6 +71,8 @@ function copy(src, dest) {
   }
 }
 function write(rel, text) {
+  // 시연 모드: 모든 페이지에 검색 차단 표시
+  if (DEMO && /\.html$/.test(rel) && !/name="robots"/.test(text)) text = text.replace('<meta charset="UTF-8">\n', '<meta charset="UTF-8">\n  <meta name="robots" content="noindex, nofollow">\n');
   fs.mkdirSync(path.dirname(path.join(OUT, rel)), { recursive: true });
   fs.writeFileSync(path.join(OUT, rel), text, "utf8");
 }
@@ -215,6 +222,10 @@ async function main() {
       process.exit(1);
     }
   }
+  if (DEMO && /example\.com/.test(String(SITE.siteUrl || "")) && (env.SITE_URL || env.VERCEL_PROJECT_PRODUCTION_URL)) {
+    SITE.siteUrl = env.SITE_URL || "https://" + env.VERCEL_PROJECT_PRODUCTION_URL;
+  }
+  if (DEMO) console.log("🧪 시연 모드(SITE_MODE=demo): 예시 내용이 있어도 올리고, 검색엔진에는 안 나오게 막아요. 주소: " + SITE.siteUrl);
   const base = String(SITE.siteUrl || "").replace(/\/+$/, "");
   const mode = LOCAL ? "local" : "static";
 
@@ -306,8 +317,9 @@ async function main() {
       '    <atom:link href="' + x(base + "/rss.xml") + '" rel="self" type="application/rss+xml"/>\n' + items.join("\n") + "\n  </channel>\n</rss>\n");
   }
 
-  // robots.txt (검색엔진·AI 검색 수집기 모두 허용)
-  write("robots.txt",
+  // robots.txt (검색엔진·AI 검색 수집기 모두 허용. 시연 모드에서는 전부 막아요)
+  if (DEMO) write("robots.txt", "# 시연 모드(SITE_MODE=demo): 아직 공개 전이라 검색엔진 수집을 막아 두었어요.\nUser-agent: *\nDisallow: /\n");
+  else write("robots.txt",
     "# 검색엔진과 AI 검색 수집기(Googlebot, bingbot, Yeti, OAI-SearchBot, PerplexityBot, ClaudeBot 등)가 모든 페이지를 읽을 수 있어요.\n" +
     "User-agent: *\nAllow: /\n\n" +
     "# AI 학습용 수집만 막고 싶으면 아래 두 줄 앞의 # 을 지우세요. (검색 노출에는 영향 없음)\n" +
