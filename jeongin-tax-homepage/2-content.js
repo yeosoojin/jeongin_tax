@@ -47,7 +47,7 @@ const SITE = {
      상담 신청서도 이 주소로 접수돼서 시트의 '상담 접수' 탭에 쌓여요.
      비워두면("") 이 파일 내용만 써요. */
   sheet: {
-    url: "",
+    url: "https://script.google.com/macros/s/AKfycbwECg2rPEpCXczeLSmoGk0c4L-DahtWun00F0WSQ3i4c5HGiVwdR2slH-JboWbmLAQ-Fg/exec",
   },
 
   /* ---------- 사무소 기본 정보 ----------
