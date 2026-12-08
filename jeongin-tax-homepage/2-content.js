@@ -228,9 +228,9 @@ const SITE = {
     image: "images/sample-hero.jpg",
     imageAlt: "",                                        // 사진 설명 (꾸밈 사진이면 비워 두세요)
     imagePosition: "",
-    eyebrow: "○○구 ○○동 · 1인 세무사 사무소",
-    title: "사업자의 세금,\n세무사가 직접 챙깁니다",
-    description: "기장과 세금 신고, 창업, 양도·상속·증여 상담까지\n대표 세무사 {owner}가 처음부터 끝까지 맡는 {name}입니다.",
+    eyebrow: "금천구 가산동 · 대표 세무사 직접 상담",
+    title: "올해 낼 세금,\n미리 알려 드립니다",
+    description: "{name}는 10년차 대표 세무사가 직접 장부를 보는 세무사무소입니다.\n1년 예상세액을 미리 안내하고, 지금까지의 신고도 다시 검토해 드립니다.",
     primaryButton: { text: "상담 신청", link: "contact.html" },
     secondaryButton: { text: "업무와 수수료 보기", link: "services.html" },
   },
