@@ -1,0 +1,25 @@
+홈페이지 사진 출처 (2026-12-15)
+
+아래 사진은 모두 Unsplash에서 받은 사진으로, Unsplash 라이선스(https://unsplash.com/license)를 따릅니다.
+상업적 이용과 수정이 가능하고 출처 표시는 의무가 아니지만, 기록을 위해 남겨 둡니다.
+사진을 바꾸면 이 목록도 함께 고쳐 주세요.
+
+파일 이름 | 사진작가 | 원본 주소
+hero.jpg | Jakub Żerdzicki | https://unsplash.com/photos/8wLZi9OhsWU
+banner.jpg | NordWood Themes | https://unsplash.com/photos/kRNZiGKtz48
+service-bookkeeping.jpg | Kelly Sikkema | https://unsplash.com/photos/xoU52jUVUXA
+service-income-tax.jpg | Aaron Lefler | https://unsplash.com/photos/Vs6ip7fsld8
+service-vat.jpg | SumUp | https://unsplash.com/photos/S8UnShrQUeE
+service-tax-review.jpg | Charly Álvarez | https://unsplash.com/photos/E9h7MUcSGEE
+service-startup.jpg | Anima Visual | https://unsplash.com/photos/PS_-DwoNUJ4
+column-estimate-income-tax.jpg | 2H Media | https://unsplash.com/photos/cdDDWLezAJ0
+column-review-past-returns.jpg | MJ Duford | https://unsplash.com/photos/P_5mirRrg0k
+column-growing-sales.jpg | SpotOn | https://unsplash.com/photos/2cGIkBSspFM
+column-business-registration.jpg | Tim Mossholder | https://unsplash.com/photos/75snpx22L1g
+column-vat-deadlines.jpg | Blessing Ri | https://unsplash.com/photos/WP5XwHP47ck
+column-freelancer-income-tax.jpg | Helloquence | https://unsplash.com/photos/5fNmWej4tAA
+
+직접 찍은 사진 (정인세무회계 제공)
+owner.jpg | 대표 세무사 윤정인 (sample-owner.jpg 를 세로 4:5로 자른 사진)
+office-desk.jpg | 사무실 대표 세무사 자리 (sample-office-1.jpeg 와 같은 사진)
+office-meeting.jpg | 사무실 상담 테이블 (sample-office-2.jpeg 와 같은 사진)
