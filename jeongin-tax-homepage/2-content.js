@@ -59,7 +59,7 @@ const SITE = {
     description: "금천구 가산동 정인세무회계. 10년차 대표 세무사가 개인·법인 기장, 부가세·종합소득세·법인세 신고를 직접 맡습니다. 1년 예상세액 안내, 기존 신고 검토, 전국 전화·카톡 상담.", // 검색 결과 설명
     logo: "images/logo-white.png",                       // 상단 로고 (헤더가 남색이라 흰 글자 로고)
     logoWhite: "images/logo-full-white.png",             // 맨 아래 로고 (남색 배경용)
-    banner: "images/sample-banner.jpg",                  // 소개·업무·칼럼·후기·상담 페이지 맨 위 사진 (가로 1920×560px 이상). 비우면 연회색 바탕
+    banner: "images/banner.jpg",                  // 소개·업무·칼럼·후기·상담 페이지 맨 위 사진 (가로 1920×560px 이상). 비우면 연회색 바탕
     // 탭·검색 결과 아이콘. 구글 검색은 ico·png 를 읽어요. 그림을 바꾸면 네 파일을 같이 바꿔 주세요.
     icons: { ico: "favicon.ico", svg: "images/favicon.svg", png: "images/favicon-192.png", apple: "images/apple-touch-icon.png" },
     shareImage: "images/share.png",                      // 카톡·SNS 공유 미리보기 (1200×630, PNG·JPG)
@@ -74,7 +74,7 @@ const SITE = {
     name: "윤정인",
     title: "대표 세무사",
     jobTitle: "세무사",
-    photo: "images/sample-owner.jpg",                     // 세무사 사진 (세로 4:5, 960×1200px 이상). 예) "images/profile.jpg". 비우면 로고 마크가 나와요
+    photo: "images/owner.jpg",                     // 세무사 사진 (세로 4:5, 960×1200px 이상). 예) "images/profile.jpg". 비우면 로고 마크가 나와요
     photoAlt: "",                                         // 사진 설명 (비우면 "대표 세무사 ○○○ 사진")
     registration: "제○○○○○호",                           // 세무사 등록번호. 업무·칼럼 페이지 '쓴 세무사' 상자에 나와요 (신뢰 근거). 싫으면 "" 
     summary: "10년차 세무사로 개인사업자, 법인, 프리랜서의 장부와 세금 신고를 맡고 있습니다.\n구로구청 지방세 심의위원회 위원, 강서구 부동산 공시가격위원으로 활동하고 있습니다.",
@@ -117,8 +117,8 @@ const SITE = {
     sameAs: [],
     // 사무실 사진 (오시는 길 아래에 2~4장). alt: 사진에 무엇이 찍혔는지 한 문장
     photos: [
-      { src: "images/sample-office-1.jpeg", alt: "정인세무회계 사무실 입구" },
-      { src: "images/sample-office-2.jpeg", alt: "정인세무회계 상담실" },
+      { src: "images/office-desk.jpg", alt: "정인세무회계 대표 세무사 책상" },
+      { src: "images/office-meeting.jpg", alt: "정인세무회계 상담 테이블" },
     ],
     hours: [
       { days: ["Mo", "Tu", "We", "Th", "Fr"], opens: "09:00", closes: "18:00" },
@@ -227,7 +227,7 @@ const SITE = {
      title: 사무소를 한 줄로 정의하는 큰 제목
      description: "어떤 사무소인지" 한 문장 (지역 + 세무사 + 주요 업무). AI가 가장 먼저 읽는 문장이에요. */
   hero: {
-    image: "images/sample-hero.jpg",
+    image: "images/hero.jpg",
     imageAlt: "",                                        // 사진 설명 (꾸밈 사진이면 비워 두세요)
     imagePosition: "",
     eyebrow: "서울 금천구 가산디지털단지역 · 대표 세무사 직접 상담",
@@ -378,8 +378,8 @@ const SITE = {
     items: [
       {
         slug: "bookkeeping",
-        image: "images/sample-service-bookkeeping.jpg",
-        imageAlt: "장부와 영수증을 정리하는 책상",
+        image: "images/service-bookkeeping.jpg",
+        imageAlt: "세금 서류와 영수증, 계산기를 정리하는 손",
         name: "기장대리",
         icon: "ledger",
         summary: "매달 장부 작성과 부가세·원천세 신고, 1년 예상세액 안내까지 맡습니다.",
@@ -401,8 +401,8 @@ const SITE = {
       },
       {
         slug: "income-tax",
-        image: "images/sample-service-income-tax.jpg",
-        imageAlt: "계산기와 신고 서류",
+        image: "images/service-income-tax.jpg",
+        imageAlt: "서류 위에 놓인 계산기와 펜",
         name: "종합소득세·법인세 신고",
         icon: "calculator",
         summary: "1년 장부를 세법에 맞게 정리해 5월 종합소득세, 3월 법인세를 신고합니다.",
@@ -418,8 +418,8 @@ const SITE = {
       },
       {
         slug: "vat",
-        image: "images/sample-service-vat.jpg",
-        imageAlt: "세금계산서와 영수증",
+        image: "images/service-vat.jpg",
+        imageAlt: "카드 단말기로 결제하는 손",
         name: "부가가치세 신고대리",
         icon: "receipt",
         summary: "기장 없이 부가세 신고만 맡기실 수 있습니다. 건당 110,000원입니다.",
@@ -435,8 +435,8 @@ const SITE = {
       },
       {
         slug: "tax-review",
-        image: "",
-        imageAlt: "",
+        image: "images/service-tax-review.jpg",
+        imageAlt: "펼친 서류 위의 돋보기",
         name: "기존 신고 검토",
         icon: "document",
         summary: "지난 신고가 제대로 됐는지 다시 봅니다. 세무사를 옮기실 때 자료 인수도 함께 합니다.",
@@ -458,8 +458,8 @@ const SITE = {
       },
       {
         slug: "startup",
-        image: "images/sample-service-startup.jpg",
-        imageAlt: "새로 문을 여는 가게",
+        image: "images/service-startup.jpg",
+        imageAlt: "가게 문에 걸린 Open 표지판",
         name: "창업·사업자등록 상담",
         icon: "store",
         summary: "사업자등록 전부터 업종, 간이·일반과세자, 개인·법인을 함께 정합니다.",
@@ -511,6 +511,8 @@ const SITE = {
         category: "종합소득세",
         service: "bookkeeping",
         summary: "네, 장부를 쓰고 있다면 미리 계산할 수 있습니다. 1월부터 지금까지의 매출에서 경비를 빼 1년 소득을 어림하고, 공제와 세율을 적용하면 다음 해 5월에 낼 세금을 대략 알 수 있습니다.",
+        image: "images/column-estimate-income-tax.jpg",
+        imageAlt: "월간 플래너와 펜",
         basis: "2026년 세법 기준",
         reviewed: false,
         published: "2026-12-14",
@@ -542,6 +544,8 @@ const SITE = {
         category: "신고 검토",
         service: "tax-review",
         summary: "법정신고기한이 지난 뒤 5년 안이라면 경정청구로 더 낸 세금을 돌려 달라고 청구할 수 있습니다. 반대로 덜 신고한 부분은 수정신고로 바로잡고, 빨리 할수록 가산세가 줄어듭니다.",
+        image: "images/column-review-past-returns.jpg",
+        imageAlt: "책상 위의 돋보기",
         basis: "2026년 세법 기준",
         reviewed: false,
         published: "2026-12-14",
@@ -569,6 +573,8 @@ const SITE = {
         category: "사업자 기초",
         service: "bookkeeping",
         summary: "매출이 기준을 넘으면 간이과세자는 일반과세자로 바뀌고, 장부는 간편장부에서 복식부기로, 더 커지면 성실신고확인 대상이 됩니다. 기준 금액은 업종마다 다르니 해마다 확인하세요.",
+        image: "images/column-growing-sales.jpg",
+        imageAlt: "가게 계산대에서 결제하는 손님과 사장님",
         basis: "2026년 세법 기준",
         reviewed: false,
         published: "2026-12-14",
@@ -600,6 +606,8 @@ const SITE = {
         category: "사업자 기초",
         service: "startup",
         summary: "사업을 시작한 날부터 20일 안에 신청해야 합니다. 시작하기 전에 미리 등록할 수도 있고, 등록 전에 쓴 비용도 기한 안에 등록하면 매입세액 공제를 받을 수 있습니다.",
+        image: "images/column-business-registration.jpg",
+        imageAlt: "가게 문에 걸린 영업 중 표지판",
         basis: "2026년 세법 기준",
         reviewed: false,
         published: "2026-12-03",
@@ -628,6 +636,8 @@ const SITE = {
         category: "부가가치세",
         service: "vat",
         summary: "개인 일반과세자는 1년에 두 번, 1월 25일과 7월 25일에 확정신고를 하고, 4월과 10월에는 고지된 금액을 냅니다. 간이과세자는 1월 25일에 1년분을 한 번 신고합니다.",
+        image: "images/column-vat-deadlines.jpg",
+        imageAlt: "책상 위 탁상 달력",
         basis: "2026년 세법 기준",
         reviewed: false,
         published: "2026-12-03",
@@ -658,6 +668,8 @@ const SITE = {
         category: "종합소득세",
         service: "income-tax",
         summary: "3.3%는 미리 떼어 낸 세금이라, 5월에 다른 소득과 합쳐 종합소득세를 신고해야 세금이 확정됩니다. 경비와 공제에 따라 미리 낸 세금 일부를 돌려받거나 더 낼 수 있습니다.",
+        image: "images/column-freelancer-income-tax.jpg",
+        imageAlt: "노트북과 메모로 함께 일하는 사람들",
         basis: "2026년 세법 기준",
         reviewed: false,
         published: "2026-12-03",
